@@ -95,3 +95,26 @@ input:focus, select:focus { outline: 2px solid var(--marca); outline-offset: -1p
 
 /* ---------- Pantallas en construcción ---------- */
 .pendiente { text-align: center; padding: 48px 16px; }
+
+/* ---------- Caja ---------- */
+.caja-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .caja-grid { grid-template-columns: 1fr; } }
+.caja-cliente, .caja-subform { background: #faf7f3; border: 1px solid var(--borde); border-radius: 8px; padding: 10px; }
+.caja-lista { list-style: none; margin: 0; padding: 0; border: 1px solid var(--borde); border-radius: 8px; overflow: hidden; }
+.caja-lista li + li { border-top: 1px solid var(--borde); }
+.caja-lista button {
+  width: 100%; text-align: left; font: inherit; background: #fff; border: 0; padding: 8px 10px; cursor: pointer;
+  display: flex; justify-content: space-between; gap: 8px;
+}
+.caja-lista button:hover { background: #f1ece6; }
+.caja-menu { gap: 6px; max-height: 360px; overflow-y: auto; }
+.caja-producto { padding: 6px 8px; border-radius: 8px; border: 1px solid transparent; }
+.caja-producto.elegido { background: #fff4e6; border-color: #ffd8a8; }
+.caja-cantidad { min-width: 22px; text-align: center; font-variant-numeric: tabular-nums; }
+.caja-total { border-top: 1px solid var(--borde); padding-top: 10px; font-size: 1.15rem; }
+.caja-ok { color: var(--ok); font-weight: 600; margin: 0; }
+.caja-pedido { border: 1px solid var(--borde); border-radius: 8px; padding: 10px 12px; gap: 6px; }
+.caja-pedido.final { opacity: 0.6; }
+.caja-pedido .entre { flex-wrap: wrap; }
+.caja-precio { color: var(--texto); }
+.caja-confirmar { background: #fff0f6; border-radius: 8px; padding: 6px 8px; }
