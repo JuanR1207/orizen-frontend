@@ -128,3 +128,22 @@ input:focus, select:focus { outline: 2px solid var(--marca); outline-offset: -1p
 .entregas-reloj { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
 .entregas a { color: var(--marca-oscura); font-weight: 600; }
 @media (max-width: 600px) { .contenido { padding: 12px; } }
+
+/* ---------- Admin ---------- */
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--borde); margin-bottom: 16px; }
+.tab {
+  font: inherit; font-weight: 700; cursor: pointer; background: transparent; color: var(--muted);
+  border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; margin-bottom: -1px;
+}
+.tab:hover { color: var(--texto); }
+.tab.activa { color: var(--marca); border-bottom-color: var(--marca); }
+.cifra { display: flex; flex-direction: column; gap: 4px; }
+.cifra b { font-size: 2rem; font-variant-numeric: tabular-nums; }
+.barra-fila { display: flex; flex-direction: column; gap: 4px; }
+.barra { height: 12px; background: #f1ece6; border-radius: 999px; overflow: hidden; }
+.barra-relleno { height: 100%; background: var(--marca); border-radius: 999px; transition: width 0.3s; }
+.admin-form { align-items: flex-end; }
+.admin-check { flex-direction: row; align-items: center; padding-bottom: 8px; }
+.admin-inactivo td { color: var(--muted); }
+.tabla .error { margin: 4px 0 0; font-size: 0.85rem; }
+@media (max-width: 700px) { .card:has(> .tabla) { overflow-x: auto; } }
