@@ -41,9 +41,13 @@ src/
   pages/           una pantalla por rol
 ```
 
-## Despliegue
+## Despliegue en Render
 
-En Render, como **Static Site**: build `npm ci && npm run build`, carpeta `dist` y un rewrite de `/*` a `/index.html`. La variable `VITE_API_URL` se lee al compilar, así que si cambia hay que volver a desplegar.
+El archivo [`render.yaml`](render.yaml) define el frontend como **Static Site**: compila con `npm ci && npm run build`, publica `dist`, reescribe `/*` a `/index.html` (para que React Router funcione al recargar) y marca `index.html` con `Cache-Control: no-cache`.
+
+1. En Render: **New → Blueprint** y elige este repositorio. Render lee `render.yaml` y crea el servicio `orizen-frontend` desde la rama `main`.
+2. Cuando lo pida, escribe `VITE_API_URL` con la URL de la API en Render, **sin `/` al final y sin `/api/v1`** (ej. `https://orizen-api.onrender.com`). Vite la lee al compilar, así que si cambia hay que volver a desplegar.
+3. En la API, agrega el dominio del frontend (ej. `https://orizen-frontend.onrender.com`) a `CORS_ORIGINS`. Si no, el navegador bloquea las llamadas.
 
 ## Equipo
 
