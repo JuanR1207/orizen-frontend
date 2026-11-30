@@ -77,7 +77,10 @@ export default function Caja() {
     <>
       <div className="entre" style={{ marginBottom: 16 }}>
         <h2>Caja</h2>
-        <span className="muted">{enVivo ? '🟢 En vivo' : '🔴 Reconectando…'}</span>
+        <span className="en-vivo">
+          <span className="punto" style={{ background: enVivo ? 'var(--ok)' : undefined }} />
+          {enVivo ? 'En vivo' : 'Reconectando…'}
+        </span>
       </div>
       {error && <p className="error">{error}</p>}
 

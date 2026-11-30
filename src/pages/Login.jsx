@@ -30,8 +30,11 @@ export default function Login() {
   return (
     <div className="login">
       <form className="card login-card" onSubmit={entrar}>
-        <h1 className="marca">ORIZEN</h1>
-        <p className="muted">Kitchen & Delivery Flow</p>
+        <img className="login-logo" src="/logo.png" alt="ORIZEN" />
+        <span className="login-pill">
+          <span className="icono" aria-hidden="true">skillet</span>
+          Kitchen & Delivery Flow
+        </span>
 
         <label>
           Email
@@ -47,6 +50,7 @@ export default function Login() {
         <button className="btn btn-primary" disabled={enviando}>
           {enviando ? 'Entrando…' : 'Entrar'}
         </button>
+        <p className="muted login-pie">Sistema de gestión gastronómica</p>
       </form>
     </div>
   )

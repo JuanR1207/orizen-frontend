@@ -102,7 +102,10 @@ export default function Cocina() {
     <>
       <div className="entre" style={{ marginBottom: 16 }}>
         <h2>Cocina</h2>
-        <span className="muted">{enVivo ? '🟢 En vivo' : '🔴 Reconectando…'}</span>
+        <span className="en-vivo">
+          <span className="punto" style={{ background: enVivo ? 'var(--ok)' : undefined }} />
+          {enVivo ? 'En vivo' : 'Reconectando…'}
+        </span>
       </div>
       {error && <p className="error">{error}</p>}
 
@@ -111,8 +114,8 @@ export default function Cocina() {
           const deEstaColumna = pedidos.filter((p) => p.estado_actual === col.estado)
           return (
             <section key={col.estado} className="pila">
-              <h3>
-                {col.titulo} <span className="muted">({deEstaColumna.length})</span>
+              <h3 className="columna-titulo">
+                {col.titulo} <span className="contador">{deEstaColumna.length}</span>
               </h3>
               {deEstaColumna.length === 0 && <p className="muted">Nada por aquí.</p>}
               {deEstaColumna.map((p) => (
@@ -151,7 +154,7 @@ function TarjetaPedido({ pedido, productos, onAvanzar }) {
   }
 
   return (
-    <article className="card pila">
+    <article className={`card pila ticket ticket-${pedido.estado_actual}`}>
       <div className="entre">
         <b>#{pedido.codigo_orden.slice(-6)}</b>
         <span className="muted">
@@ -171,7 +174,7 @@ function TarjetaPedido({ pedido, productos, onAvanzar }) {
         <>
           <div className="entre">
             <span className="muted">{etiqueta}</span>
-            <b style={{ fontSize: '1.4rem', fontVariantNumeric: 'tabular-nums' }}>{duracion(segundos)}</b>
+            <b className="reloj">{duracion(segundos)}</b>
           </div>
           <button className="btn btn-primary" disabled={ocupado} onClick={click}>
             {ocupado ? 'Guardando…' : boton}
